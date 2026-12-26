@@ -1,0 +1,49 @@
+/* Keep the default untouched; both alternates share the same scenic strip. */
+:root[data-theme="lava"] {
+  --bg:#100c0e; --card:#1a1317; --panel:#26191c; --border:#543637;
+  --fg:#f5e7e4; --muted:#d0b3b1; --cyan:#d19481; --lime:#dfab8d; --acc-bg:#3b2624;
+  --card-icon:#2c2023; --button-bg:#302326; --field-bg:#171115;
+  --scene:url("assets/netherworld.svg");
+}
+:root[data-theme="jungle"] {
+  --bg:#0b1513; --card:#14211e; --panel:#1a2c25; --border:#365448;
+  --fg:#eaf3e9; --muted:#b5cbbc; --cyan:#85c9d5; --lime:#b7d6a1; --acc-bg:#263c2d;
+  --card-icon:#21362e; --button-bg:#24382e; --field-bg:#101c18;
+  --scene:url("assets/fox-jungle.svg");
+}
+:root:is([data-theme="lava"],[data-theme="jungle"]) main {
+  position:relative; isolation:isolate;
+  background:
+    linear-gradient(180deg, color-mix(in srgb,var(--bg) 34%,transparent), transparent 72%),
+    var(--scene) center / 100% 100% no-repeat,
+    var(--card);
+}
+:root:is([data-theme="lava"],[data-theme="jungle"]) .checks .check:first-child {
+  background:color-mix(in srgb,var(--panel) 88%,transparent);
+}
+:root:is([data-theme="lava"],[data-theme="jungle"]) .checks .check:not(:first-child) {
+  background:color-mix(in srgb,var(--card) 78%,transparent);
+  border-bottom:1px solid var(--border);
+}
+:root:is([data-theme="lava"],[data-theme="jungle"]) .checks .check:nth-child(2) {
+  border-radius:0 0 0 7px;
+}
+:root:is([data-theme="lava"],[data-theme="jungle"]) .checks .check:last-child {
+  border-radius:0 0 7px 0;
+}
+:root:is([data-theme="lava"],[data-theme="jungle"]) .pixel-settings main {
+  background:
+    linear-gradient(180deg, color-mix(in srgb,var(--bg) 21%,transparent), color-mix(in srgb,var(--card) 86%,transparent) 475px),
+    var(--scene) center top / 100% 470px no-repeat,
+    var(--card);
+}
+:root:is([data-theme="lava"],[data-theme="jungle"]) .pixel-settings form {
+  text-shadow:0 1px 2px var(--bg);
+}
+:root:is([data-theme="lava"],[data-theme="jungle"]) .pixel-settings h1 img {background:var(--card-icon);}
+:root[data-theme="lava"] .metric-icon {filter:hue-rotate(177deg) saturate(.55);}
+:root[data-theme="jungle"] .metric-icon {filter:saturate(.72);}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="lava"] { --scene:url("assets/netherworld-still.svg"); }
+  :root[data-theme="jungle"] { --scene:url("assets/fox-jungle-still.svg"); }
+}

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "LinkNix",
+  "version": "1.8.2",
+  "description": "Reconnect to your approved Wi-Fi or LAN captive portal whenever sign-in is needed.",
+  "minimum_chrome_version": "123",
+  "permissions": ["alarms", "storage", "scripting", "offscreen", "declarativeNetRequest"],
+  "host_permissions": [
+    "https://www.gstatic.com/*",
+    "https://detectportal.firefox.com/*",
+    "http://detectportal.brave-http-only.com/*"
+  ],
+  "optional_permissions": ["nativeMessaging"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "icons": {
+    "16": "assets/icons/wifi-16.png",
+    "32": "assets/icons/wifi-32.png",
+    "48": "assets/icons/wifi-48.png",
+    "128": "assets/icons/wifi-128.png"
+  },
+  "action": {
+    "default_title": "LinkNix",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/icons/wifi-16.png",
+      "32": "assets/icons/wifi-32.png"
+    }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true }
+}

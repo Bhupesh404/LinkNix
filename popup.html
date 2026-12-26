@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkNix</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="theme.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <header class="header">
+      <div class="brand-icon" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
+      <h1>LinkNix</h1>
+      <button class="settings" id="settings" type="button" aria-label="Settings" title="Settings">
+        <img src="assets/gear.svg" alt="">
+      </button>
+    </header>
+
+    <dl class="checks panel" aria-label="Connection status">
+      <div class="check row-simple"><dt>Status</dt><dd><span id="connection" class="pill" aria-live="polite">Checking…</span></dd></div>
+      <div class="check row-simple"><dt><img class="metric-icon" src="assets/route.svg" alt="">Internet via</dt><dd><span id="internet-route" class="pill" title="System route; individual apps and VPNs may differ">—</span></dd></div>
+      <div class="check row-simple"><dt><img class="metric-icon" src="assets/clock.svg" alt=""><span id="last-label">Last LAN sign-in</span></dt><dd><time id="last" title="Last verified Ethernet sign-in performed by this extension">Never recorded</time></dd></div>
+    </dl>
+    <div id="route-reason" role="tooltip" hidden></div>
+    <p id="integrity-warning" role="status" hidden>Files changed. Sign-in paused.</p>
+  </main>
+</body>
+</html>

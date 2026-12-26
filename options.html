@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkNix Settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="theme.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="pixel-settings">
+<main>
+  <h1><img src="assets/gear.svg" alt=""> Settings</h1>
+  <form id="settings">
+    <label class="form-field">Portal URL
+      <input type="url" id="url" required spellcheck="false" autocomplete="off" placeholder="https://portal.example.org/login" aria-describedby="url-help">
+    </label>
+    <p class="muted" id="url-help">Use your network’s trusted sign-in page. Include the full path and any required query parameters.</p>
+    <label class="form-field">User ID <input id="username" autocomplete="off" spellcheck="false"></label>
+    <div class="password-row">
+      <label class="form-field">Password <input id="password" type="password" autocomplete="new-password" aria-describedby="password-saved"></label>
+      <button id="showPassword" type="button" aria-pressed="false" aria-label="Show password" title="Show password"><img src="assets/eye.svg" alt=""></button>
+    </div>
+    <p id="password-saved" class="muted" hidden>Password saved. Leave blank to keep it.</p>
+    <label class="form-field theme-field" for="theme">UI
+      <select id="theme" name="theme">
+        <option value="linknix">DEFAULT</option>
+        <option value="lava">EMBERFALL</option>
+        <option value="jungle">FERNBROOK</option>
+      </select>
+    </label>
+    <div id="httpNotice" hidden>
+      <p class="warning">This portal uses HTTP. Anyone able to intercept the network traffic could read your credentials or alter the login page.</p>
+      <label class="check"><input type="checkbox" id="httpApproved"> I approve sending credentials to this HTTP portal.</label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="save" type="submit" disabled>Save</button>
+      <button id="cancel" type="button">Cancel</button>
+    </div>
+    <details id="advanced">
+      <summary>Advanced setup</summary>
+      <div class="details-fields">
+    <details>
+      <summary>Optional CSS selectors</summary>
+      <div class="details-fields">
+        <label class="form-field">Username field selector <input id="userSelector" spellcheck="false"></label>
+        <label class="form-field">Password field selector <input id="passSelector" spellcheck="false"></label>
+        <label class="form-field">Login button selector <input id="submitSelector" spellcheck="false"></label>
+      </div>
+    </details>
+    <fieldset>
+      <legend>Automatic monitoring</legend>
+      <label class="check"><input type="checkbox" id="enabled"> Enable automatic monitoring</label>
+      <label class="check"><input type="checkbox" id="anytime" checked> Monitor at any time</label>
+      <label class="check"><input type="checkbox" id="directPortal"> Allow the approved portal’s login form to trigger sign-in without a redirect</label>
+      <p class="muted">Use only on your trusted LAN when the portal requires you to open its address manually. In wired mode, this tries one sign-in if both wired internet checks fail and the approved portal has a supported login form, even without a captive redirect.</p>
+      <label class="check"><input type="checkbox" id="wiredMode"> Check wired Ethernet separately while Wi‑Fi stays on (native helper required)</label>
+      <p class="muted">Set up the supplied native helper first. When available, the helper uses the approved wired adapter and portal. If the helper cannot connect before sign-in starts, browser mode can check the approved portal when offline. That fallback is not bound to Ethernet. Use HTTP only on your trusted LAN. The wired check normally runs about every 30 seconds; a detected internet drop can start it sooner.</p>
+      <div id="scheduleFields" hidden>
+        <div class="row">
+          <label class="form-field">Start time <input type="time" id="start" required></label>
+          <label class="form-field">End time <input type="time" id="end" required></label>
+        </div>
+        <p class="muted">Time zone · Asia/Kolkata (IST)</p>
+      </div>
+      <label class="check"><input type="checkbox" id="fast"> Use the faster background monitor when available</label>
+    </fieldset>
+      <section class="diagnostics" aria-labelledby="diagnostics-heading">
+        <h2 id="diagnostics-heading">Connection diagnostics</h2>
+        <dl>
+          <div><dt>Helper permission</dt><dd id="diag-permission">—</dd></div>
+          <div><dt>Native helper</dt><dd id="diag-helper">—</dd></div>
+          <div><dt>System route</dt><dd id="diag-route">—</dd></div>
+        </dl>
+        <p id="diag-reason" class="muted" role="status"></p>
+      </section>
+      <div class="actions">
+        <button id="login" type="button" disabled>Sign in now</button>
+      </div>
+      </div>
+    </details>
+    <p class="status" id="message" role="status"></p>
+  </form>
+  <footer class="credit">MADE BY BHUPESH</footer>
+</main>
+</body>
+</html>

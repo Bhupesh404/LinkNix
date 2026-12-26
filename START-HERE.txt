@@ -1,0 +1,13 @@
+LinkNix  |  Brave and Chrome
+
+1. Extract the whole ZIP to a permanent folder.
+2. Open brave://extensions or chrome://extensions and enable Developer mode.
+3. Choose Load unpacked and select wifi-auto-login, which contains manifest.json.
+4. Open LinkNix > Settings. Enter your trusted portal URL, user ID and password.
+   Prefer HTTPS. HTTP sends your credentials unencrypted.
+5. Check the monitoring options under Advanced setup, then save and approve
+   access to the portal. Keep the browser open and the device awake.
+
+For Ethernet while Wi-Fi is online, follow wifi-auto-login/docs/SETUP.md.
+The optional helper installers target Brave Stable on macOS and Windows x64.
+They never need your password. Keep the mac-helper folder even on Windows.
